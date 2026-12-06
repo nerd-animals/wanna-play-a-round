@@ -23,7 +23,7 @@ export default function Demo() {
   const valid = Date.parse(start)>Date.now() && RANKS.indexOf(min)<=RANKS.indexOf(max) && (!warning||ack);
   function search() {
     const request:RequestSnapshot={id:"demo",teamId:"demo",playerIds:roster.map((_,i)=>"demo"+i),averageRank:rank,minRank:min,maxRank:max,format,startTimes:[start],priorityAt:priority};
-    const candidates:RequestSnapshot[]=["Nexus","Horizon"].map((id,i)=>({id,teamId:id,playerIds:[0,1,2,3,4].map(n=>id+n),averageRank:"PLATINUM_IV",minRank:"GOLD_IV",maxRank:"DIAMOND_I",format,startTimes:[start],priorityAt:new Date(i).toISOString()}));
+    const candidates:RequestSnapshot[]=["Nexus","Horizon"].map((id,i)=>({id,teamId:id,playerIds:["shared-sample-player",... [1,2,3,4].map(n=>id+n)],averageRank:"PLATINUM_IV",minRank:"GOLD_IV",maxRank:"DIAMOND_I",format,startTimes:[start],priorityAt:new Date(i).toISOString()}));
     const match=selectMatches([request,...candidates],new Set(excluded),Date.now()).find(m=>m.leftId==="demo"||m.rightId==="demo");
     if (!match) {setNotice("No compatible sample opponent remains. Reset the demo to try again.");return;}
     setOpponent(match.leftId==="demo"?match.rightId:match.leftId);setStage("proposal");setNotice("Simulated notification: a match proposal is ready.");
