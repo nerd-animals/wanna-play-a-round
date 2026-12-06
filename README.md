@@ -1,27 +1,19 @@
-# ScrimFinder
+# Wanna Play a Round
 
-League of Legends 5인 스크림 매칭 도구. Discord 길드 멤버십 게이트가 차별점.
-
-## Stack
-
-Next.js 15 · TypeScript · Supabase · Tailwind v4 · Vitest + Playwright + MSW
+League of Legends KR automatic 5v5 scrim matchmaking. Current milestone: Riot Production API application review prototype, not a live service.
 
 ## Run
-
-```bash
-npm install
-npm run dev          # http://localhost:3000
+```sh
+npm ci
+npm run dev
+npm run typecheck
+npx vitest run src/shared/matchmaking/policy.test.ts
 npm run build
-npm run test         # vitest
-npm run test:e2e     # playwright
-npm run lint
 ```
 
-환경 변수는 `.env.example` 참조.
+Open /demo to experience fictional account consent, roster, registration, matching, acceptance and schedule cancellation. No credentials or database are needed for the demo. Middleware blocks legacy routes during this milestone.
 
-## Docs
+## Before submission
+Set REVIEW_CONTACT_EMAIL to a real monitored operator address. Deploy on an owned HTTPS domain, verify the demo and policies, then apply through Riot Developer Portal. When supplied, set RIOT_SITE_VERIFICATION to the exact challenge string; /riot.txt exposes it. Remove it after verification.
 
-- [Architecture](./docs/architecture.md) — 레이어 책임과 cross-layer 흐름
-- [Domain](./docs/domain.md) — 비즈니스 컨텍스트와 핵심 플로우
-- [Decisions](./docs/decisions/) — 주요 설계 결정의 근거
-- [AI/Dev 빠른 참조](./CLAUDE.md)
+See [review requirements](docs/requirements/riot-review.md) and [target MVP](docs/requirements/automatic-matching-v1.md). Legacy docs and code describe an earlier implementation, not the active review flow.
